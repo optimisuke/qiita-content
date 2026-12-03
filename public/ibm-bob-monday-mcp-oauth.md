@@ -6,11 +6,13 @@ tags:
   - OAuth
   - monday.com
 private: true
-updated_at: ''
-id: null
+updated_at: '2026-12-03T11:20:17+09:00'
+id: b4d195d3ef3b8207598d
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 
 IBM Bobから、OAuthに対応したmonday.comのリモートMCPサーバーに接続してみました。
