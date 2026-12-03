@@ -1,5 +1,5 @@
 ---
-title: IBM Bobからmonday.comのMCPサーバーにOAuthで接続してみた
+title: IBM BobからOAuth認証を使ってMCP接続してみた
 tags:
   - IBMBob
   - MCP
