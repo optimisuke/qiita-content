@@ -60,27 +60,7 @@ IBM BobのMCP設定に、以下を追加します。すでに `mcpServers` が�
 
 ブラウザでアクセスを許可した後、IBM Bobは認可コードを受け取り、アクセストークンと交換します。そのトークンを使ってMCPサーバーにアクセスします。主なやり取りを図にすると、以下のようになります。
 
-```mermaid
-sequenceDiagram
-    actor User as ユーザー
-    participant Bob as IBM Bob
-    participant Browser as ブラウザ
-    participant OAuth as monday.com OAuth
-    participant MCP as monday.com MCPサーバー
-
-    User->>Bob: MCPサーバーを設定し「認証」をクリック
-    Bob->>Browser: 認可URLを開く
-    Browser->>OAuth: 認可リクエスト
-    OAuth-->>Browser: ログイン・認可画面
-    User->>Browser: ログインしてアクセスを許可
-    OAuth-->>Browser: 認可コード付きのリダイレクト
-    Browser->>Bob: コールバックで認可コードを渡す
-    Bob->>OAuth: 認可コードをトークンに交換
-    OAuth-->>Bob: アクセストークン
-    Bob->>MCP: アクセストークン付きでMCPリクエスト
-    MCP-->>Bob: レスポンス
-    Bob-->>User: 「接続済み」と表示
-```
+![IBM Bobからmonday.comのMCPサーバーにOAuthで接続するシーケンス図](https://raw.githubusercontent.com/optimisuke/qiita-content/main/images/ibm-bob-monday-mcp-oauth/05-oauth-sequence.png)
 
 ## 接続後に試せること
 
@@ -92,8 +72,8 @@ sequenceDiagram
 
 OAuthでは、認可サーバーがクライアントを識別するためにクライアントIDを使います。monday.comのMCPサーバーは、利用者による事前登録を省ける方式として、次の2つに対応しています。
 
-- **DCR（Dynamic Client Registration）**では、クライアントが認可サーバーに登録リクエストを送り、クライアントIDを取得します。
-- **CIMD（Client ID Metadata Documents）**では、クライアントのメタデータを公開したHTTPS URLをクライアントIDとして使います。
+- **DCR（Dynamic Client Registration）** では、クライアントが認可サーバーに登録リクエストを送り、クライアントIDを取得します。
+- **CIMD（Client ID Metadata Documents）** では、クライアントのメタデータを公開したHTTPS URLをクライアントIDとして使います。
 
 monday.comの開発者向けドキュメントではCIMDが推奨されています。今回の検証で確認したのはIBM Bobの画面上の接続手順までで、Bobが内部でどちらの方式を使ったかは確認していません。
 
