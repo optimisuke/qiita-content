@@ -6,7 +6,7 @@ tags:
   - OAuth
   - monday.com
 private: true
-updated_at: '2026-12-03T11:20:17+09:00'
+updated_at: '2026-12-03T11:24:04+09:00'
 id: b4d195d3ef3b8207598d
 organization_url_name: null
 slide: false
