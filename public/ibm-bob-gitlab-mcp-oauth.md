@@ -67,7 +67,7 @@ Bob Shellで `/mcp` を入力し、「認証が必要」と表示されている
 
 Bob Shellに「gitlab の repo と issues みれる？」と聞いてみました。`Get User` と `List Projects` が実行され、接続したアカウントの情報と、アクセスできるプロジェクトの一覧が返ってきました。
 
-![Get UserとList Projectsの実行結果](https://raw.githubusercontent.com/optimisuke/qiita-content/main/images/ibm-bob-gitlab-mcp-oauth/05-gitlab-projects.png)
+![Get UserとList Projectsの実行結果とBobの返答](https://raw.githubusercontent.com/optimisuke/qiita-content/main/images/ibm-bob-gitlab-mcp-oauth/05-gitlab-projects-response.png)
 
 Issue番号を指定して内容を読み、その内容に沿って作業ディレクトリのコードを修正してもらう、といった使い方もできます。
 
