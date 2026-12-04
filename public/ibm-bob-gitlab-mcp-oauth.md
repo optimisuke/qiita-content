@@ -6,8 +6,8 @@ tags:
   - MCP
   - OAuth
 private: true
-updated_at: ''
-id: null
+updated_at: '2026-12-04T21:44:35+09:00'
+id: 83981b8086e840d5058f
 organization_url_name: null
 slide: false
 ignorePublish: false
