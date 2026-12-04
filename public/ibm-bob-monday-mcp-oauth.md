@@ -85,6 +85,8 @@ GitLab.comでは、接続先のトップレベルグループでMCPサーバー�
 2. **Permissions and group features** を展開し、**MCP client access** の **Allow connection to GitLab** にチェックが入っていることを確認します。
 3. 設定を変更した場合は、**Save changes** をクリックします。
 
+![GitLabのグループ設定でMCP client accessのAllow connection to GitLabを有効にした画面](https://raw.githubusercontent.com/optimisuke/qiita-content/main/images/ibm-bob-monday-mcp-oauth/06-gitlab-mcp-client-access.png)
+
 IBM Bob側では、既存の `mcpServers` の中に次の `gitlab` の項目を追加します。
 
 ```json
