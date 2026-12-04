@@ -77,6 +77,29 @@ OAuthでは、認可サーバーがクライアントを識別するためにク
 
 monday.comの開発者向けドキュメントではCIMDが推奨されています。今回の検証で確認したのはIBM Bobの画面上の接続手順までで、Bobが内部でどちらの方式を使ったかは確認していません。
 
+## 補足：GitLab.comに接続する場合
+
+GitLab.comでは、接続先のトップレベルグループでMCPサーバーへのアクセスが許可されている必要があります。グループのOwnerは、以下の手順で設定を確認できます。
+
+1. 対象のトップレベルグループを開き、**Settings → General** を選択します。
+2. **Permissions and group features** を展開し、**MCP client access** の **Allow connection to GitLab** にチェックが入っていることを確認します。
+3. 設定を変更した場合は、**Save changes** をクリックします。
+
+IBM Bob側では、既存の `mcpServers` の中に次の `gitlab` の項目を追加します。
+
+```json
+{
+  "mcpServers": {
+    "gitlab": {
+      "type": "streamable-http",
+      "url": "https://gitlab.com/api/v4/mcp"
+    }
+  }
+}
+```
+
+BobのMCP設定画面で `gitlab` を開き、「認証」からブラウザのOAuth認可へ進みます。
+
 ## まとめ
 
 IBM Bobにmonday.comのMCPサーバーを追加し、ブラウザでアクセスを許可するだけで接続できました。APIキーやクライアントIDを手動で設定せず、普段使っているアカウントで連携を始められるのが便利でした。
@@ -86,3 +109,5 @@ IBM Bobにmonday.comのMCPサーバーを追加し、ブラウザでアクセス
 - [IBM Bob – MCP OAuth authentication](https://bob.ibm.com/docs/ide/configuration/mcp/mcp-oauth)
 - [monday.com – MCP Dynamic Client Registration](https://developer.monday.com/api-reference/docs/mcp-dynamic-client-registration)
 - [Model Context Protocol – Authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization)
+- [GitLab Docs – GitLab MCP server](https://docs.gitlab.com/user/model_context_protocol/mcp_server/)
+- [GitLab Docs – Group access and permissions](https://docs.gitlab.com/user/group/access_and_permissions/#allow-access-to-the-mcp-server)
